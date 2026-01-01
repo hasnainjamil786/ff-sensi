@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire Sensitivity Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Roboto', sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); color:#fff; margin:0; padding:0; }
+    h1 { text-align:center; padding:30px; font-size:36px; color:#38bdf8; text-shadow: 1px 1px 5px rgba(0,0,0,0.7); }
+
+    .products { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; padding:20px; }
+
+    .card { background: linear-gradient(145deg, #1e293b, #0f172a); border-radius:20px; padding:20px; width:280px; text-align:center; box-shadow:0 15px 30px rgba(0,0,0,.5); transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,.6); }
+    .card img { width:100%; border-radius:15px; margin-bottom:12px; border:2px solid #38bdf8; }
+    .card h2 { margin:10px 0; color:#22c55e; font-size:22px; }
+    .card p { font-size:14px; color:#cbd5e1; line-height:1.4; }
+    .buy { background: #38bdf8; color:#0f172a; border:none; padding:12px 18px; border-radius:10px; cursor:pointer; font-size:16px; font-weight:bold; margin-top:10px; transition: background 0.3s; }
+    .buy:hover { background:#0ea5e9; }
+
+    /* Popup */
+    .popup { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); justify-content:center; align-items:center; z-index:1000; backdrop-filter: blur(5px); }
+    .popup-content { background:#020617; padding:30px; border-radius:20px; width:360px; max-width:90%; position:relative; box-shadow:0 15px 30px rgba(0,0,0,0.7); }
+    .popup-content h3 { margin-top:0; color:#38bdf8; font-size:24px; text-align:center; }
+    input, textarea { width:100%; padding:12px; margin:8px 0; border-radius:8px; border:none; font-size:14px; }
+    .submit { background:#22c55e; border:none; padding:14px; width:100%; border-radius:12px; cursor:pointer; font-size:16px; font-weight:bold; margin-top:10px; transition: background 0.3s; }
+    .submit:hover { background:#16a34a; }
+    .close { background:#ef4444; border:none; padding:8px 12px; border-radius:8px; float:right; cursor:pointer; color:#fff; font-weight:bold; font-size:16px; }
+    .msg { display:none; margin-top:10px; color:#22c55e; text-align:center; font-weight:bold; }
+    .error { color:#f87171; font-size:14px; display:none; text-align:center; margin-top:5px; font-weight:bold; }
+    .amount { color:#38bdf8; font-weight:bold; margin-top:5px; font-size:18px; text-align:center; }
+  </style>
+</head>
+<body>
+
+<h1>🔥 Free Fire Sensitivity Store 🔥</h1>
+
+<div class="products">
+  <div class="card" data-price="200" data-product="Normal Sensi">
+    <img src="1.jpg" alt="Normal Sensi">
+    <h2>Normal Sensi</h2>
+    <p>Basic smooth sensitivity for casual players.<br>🎯 Perfect for beginners. Smooth & easy control.</p>
+    <button class="buy" onclick="openPopup(this)">Buy Now</button>
+  </div>
+  <div class="card" data-price="500" data-product="Premium Sensi">
+    <img src="2.jpg" alt="Premium Sensi">
+    <h2>Premium Sensi</h2>
+    <p>Better accuracy and control.<br>⚡ Improved accuracy for serious players. Better headshots.</p>
+    <button class="buy" onclick="openPopup(this)">Buy Now</button>
+  </div>
+  <div class="card" data-price="1000" data-product="VIP Sensi">
+    <img src="3.jpg" alt="VIP Sensi">
+    <h2>VIP Sensi</h2>
+    <p>Pro level headshot sensitivity.<br>🏆 Pro-level sensitivity. Dominate every match like a top player.</p>
+    <button class="buy" onclick="openPopup(this)">Buy Now</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <button class="close" onclick="closePopup()">X</button>
+    <h3 id="productName"></h3>
+    <p class="amount" id="amountText"></p>
+    <p><b>JazzCash Number:</b> 03138876318</p>
+
+    <input type="text" id="clientName" placeholder="Your Name" />
+    <input type="text" id="transactionId" placeholder="Transaction ID" />
+
+    <h3 style="color:#38bdf8; margin-top:15px; text-align:center;">📱 Mobile Specifications 📱</h3>
+    <input type="text" id="mobileName" placeholder="Mobile Name" />
+    <input type="text" id="ram" placeholder="RAM (e.g., 4GB)" />
+    <input type="text" id="storage" placeholder="Storage (e.g., 64GB)" />
+
+    <input type="file" id="screenshot" />
+
+    <button class="submit" onclick="submitForm()">I Paid</button>
+    <div class="error" id="errorMsg">⚠️ Please fill all the details and attach screenshot.</div>
+    <div class="msg" id="msg">✅ Apki request admin tak chali gai hai. Jald WhatsApp par response milega.</div>
+  </div>
+</div>
+
+<script>
+  let selectedProduct = '';
+  let selectedPrice = 0;
+
+  function openPopup(btn) {
+    const card = btn.parentElement;
+    selectedProduct = card.getAttribute('data-product');
+    selectedPrice = card.getAttribute('data-price');
+
+    document.getElementById('productName').innerText = selectedProduct;
+    document.getElementById('amountText').innerText = `Please send Rs ${selectedPrice} to JazzCash.`;
+
+    document.getElementById('popup').style.display = 'flex';
+    document.getElementById('errorMsg').style.display = 'none';
+    document.getElementById('msg').style.display = 'none';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+    document.getElementById('errorMsg').style.display = 'none';
+    document.getElementById('msg').style.display = 'none';
+    document.getElementById('clientName').value = '';
+    document.getElementById('transactionId').value = '';
+    document.getElementById('mobileName').value = '';
+    document.getElementById('ram').value = '';
+    document.getElementById('storage').value = '';
+    document.getElementById('screenshot').value = '';
+  }
+
+  function submitForm() {
+    const name = document.getElementById('clientName').value.trim();
+    const trans = document.getElementById('transactionId').value.trim();
+    const mobileName = document.getElementById('mobileName').value.trim();
+    const ram = document.getElementById('ram').value.trim();
+    const storage = document.getElementById('storage').value.trim();
+    const screenshot = document.getElementById('screenshot').files.length;
+
+    if (!name || !trans || !mobileName || !ram || !storage || screenshot === 0) {
+      document.getElementById('errorMsg').style.display = 'block';
+      document.getElementById('msg').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('errorMsg').style.display = 'none';
+    document.getElementById('msg').style.display = 'block';
+
+    // WhatsApp notification link with Mobile Specs
+    const message = `Client Name: ${name}%0ATransaction ID: ${trans}%0AProduct: ${selectedProduct}%0AAmount: Rs ${selectedPrice}%0AMobile Name: ${mobileName}%0ARAM: ${ram}%0AStorage: ${storage}%0A*Please attach the screenshot manually*`;
+    window.open(`https://wa.me/03121911638?text=${message}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
